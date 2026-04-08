@@ -1,5 +1,44 @@
 window.HELP_IMPROVE_VIDEOJS = false;
 
+// Table of Contents
+function toggleTOC() {
+    const panel = document.getElementById('tocPanel');
+    const overlay = document.getElementById('tocOverlay');
+    panel.classList.toggle('open');
+    overlay.classList.toggle('open');
+}
+
+// Highlight active TOC link on scroll
+window.addEventListener('scroll', function() {
+    const tocLinks = document.querySelectorAll('.toc-list a');
+    const scrollPos = window.pageYOffset + 120;
+
+    let currentId = '';
+    tocLinks.forEach(function(link) {
+        const id = link.getAttribute('href').substring(1);
+        const section = document.getElementById(id);
+        if (section && section.offsetTop <= scrollPos) {
+            currentId = id;
+        }
+    });
+
+    tocLinks.forEach(function(link) {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+});
+
+// Close TOC on escape
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        var panel = document.getElementById('tocPanel');
+        var overlay = document.getElementById('tocOverlay');
+        if (panel && panel.classList.contains('open')) {
+            panel.classList.remove('open');
+            overlay.classList.remove('open');
+        }
+    }
+});
+
 // More Works Dropdown Functionality
 function toggleMoreWorks() {
     const dropdown = document.getElementById('moreWorksDropdown');
@@ -69,6 +108,23 @@ function copyBibTeX() {
                 copyText.textContent = 'Copy';
             }, 2000);
         });
+    }
+}
+
+// Toggle abstract expand/collapse
+function toggleAbstract() {
+    const text = document.getElementById('abstractText');
+    const btn = document.getElementById('expandAbstractBtn');
+    if (text.classList.contains('collapsed')) {
+        text.classList.remove('collapsed');
+        text.classList.add('expanded');
+        btn.classList.add('expanded');
+        btn.innerHTML = 'Show less <i class="fas fa-chevron-up"></i>';
+    } else {
+        text.classList.remove('expanded');
+        text.classList.add('collapsed');
+        btn.classList.remove('expanded');
+        btn.innerHTML = 'Read more <i class="fas fa-chevron-down"></i>';
     }
 }
 
